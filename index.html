@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Madison Tax Map</title>
+  <meta name="description" content="Explore property taxes and land value across Madison, Wisconsin, parcel by parcel." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%2366ccff'/%3E%3Cpath d='M0 40 L0 30 L60 0 L60 10Z' fill='%23fff'/%3E%3Cpath d='M30 9v22M19 20h22' stroke='%23000' stroke-width='3'/%3E%3Ccircle cx='30' cy='20' r='5' fill='%23ffcc33'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+</head>
+<body>
+  <div id="map" role="region" aria-label="Map of Madison parcels"></div>
+
+  <div class="left">
+    <header class="brand card">
+      <div class="brand-row">
+        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="40" fill="#66ccff" />
+          <path d="M0 40 L0 29 L60 0 L60 11Z" fill="#fff" />
+          <path d="M30 8.5v23M18 20h24" stroke="#000" stroke-width="2.6" />
+          <circle cx="30" cy="20" r="5.2" fill="#ffcc33" />
+        </svg>
+        <div>
+          <h1>Madison Tax Map</h1>
+          <p>Property taxes and land value, parcel by parcel</p>
+        </div>
+      </div>
+      <div class="search" id="search"></div>
+    </header>
+    <section class="controls card" id="controls" aria-label="Map controls"></section>
+  </div>
+
+  <div class="status card" id="status" role="status" aria-live="polite"></div>
+  <div class="hint card" id="hint" hidden></div>
+  <div class="tooltip" id="tooltip" hidden></div>
+  <aside class="drawer card" id="drawer" aria-label="Selection details"></aside>
+  <div class="tray card hidden" id="tray" aria-label="Compare"></div>
+  <div class="sheet card" id="sheet" hidden></div>
+  <section class="pv" id="pv" hidden aria-label="Property details"></section>
+  <dialog class="glossary" id="glossary" aria-label="Glossary"></dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
