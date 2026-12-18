@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Madison Tax Map</title>
   <meta name="description" content="Explore property taxes and land value across Madison, Wisconsin, parcel by parcel." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%2366ccff'/%3E%3Cpath d='M0 40 L0 30 L60 0 L60 10Z' fill='%23fff'/%3E%3Cpath d='M30 9v22M19 20h22' stroke='%23000' stroke-width='3'/%3E%3Ccircle cx='30' cy='20' r='5' fill='%23ffcc33'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -16,11 +16,14 @@
   <div class="left">
     <header class="brand card">
       <div class="brand-row">
-        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-          <rect width="60" height="40" fill="#66ccff" />
-          <path d="M0 40 L0 29 L60 0 L60 11Z" fill="#fff" />
-          <path d="M30 8.5v23M18 20h24" stroke="#000" stroke-width="2.6" />
-          <circle cx="30" cy="20" r="5.2" fill="#ffcc33" />
+        <!-- Flag of Madison, Wisconsin (2018–present), public domain, via Wikimedia Commons. -->
+        <svg class="flag" viewBox="0 0 900 600" aria-hidden="true">
+          <path fill="#fff" d="M0 0H900V600H0" />
+          <path fill="#6cf" d="M900 150V600H150M0 450V0h750" />
+          <g transform="translate(450 300)">
+            <path d="m-57-31h26v-26l31-31 31 31v26H57L88 0 57 31H31V57L0 88-31 57V31H-57L-88 0" />
+            <circle r="31" fill="#fc3" />
+          </g>
         </svg>
         <div>
           <h1>Madison Tax Map</h1>
