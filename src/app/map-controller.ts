@@ -3,7 +3,6 @@
 import type { Map as MlMap, MapMouseEvent, MapGeoJSONFeature } from 'maplibre-gl';
 import { METRIC_BY_KEY, SITE_METRIC_KEYS } from '../config/metrics';
 import type { AreaOverlay, OverlayMode } from '../config/overlays';
-import { SITES_MINZOOM } from '../config/overlays';
 import {
   activeOverlay, applyMode, areaMetricExpression, classColorExpression, setAreaData, siteMetricExpression,
 } from '../map/layers';
@@ -31,7 +30,10 @@ export function areaFor(s: Pick<AppState, 'mode' | 'area'>): AreaOverlay {
   return s.mode === 'area_plans' || s.mode === 'alder_districts' ? s.mode : s.area;
 }
 
-export function createMapController(map: MlMap, store: Store, areas: Areas, ev: MapEvents): MapController {
+/** `sitesTileMinzoom`: the sites tiles' minzoom (manifest); nothing to draw or pick below it. */
+export function createMapController(
+  map: MlMap, store: Store, areas: Areas, ev: MapEvents, sitesTileMinzoom: number,
+): MapController {
   let city: City | null = null;
   let shown: AreaOverlay | null = null;
   let hovered: { source: string; sourceLayer?: string; id: string } | null = null;
@@ -84,7 +86,7 @@ export function createMapController(map: MlMap, store: Store, areas: Areas, ev: 
 
   function updateHint(mode: OverlayMode) {
     const hint = document.getElementById('hint')!;
-    const show = mode === 'parcels' && map.getZoom() < SITES_MINZOOM;
+    const show = mode === 'parcels' && map.getZoom() < sitesTileMinzoom;
     hint.hidden = !show;
     if (show) hint.textContent = 'Zoom in to see parcels';
   }
@@ -123,7 +125,7 @@ export function createMapController(map: MlMap, store: Store, areas: Areas, ev: 
 
   function pick(e: MapMouseEvent): MapGeoJSONFeature | undefined {
     const layer = activeLayer();
-    if (layer === 'sites-fill' && map.getZoom() < SITES_MINZOOM) return undefined;
+    if (layer === 'sites-fill' && map.getZoom() < sitesTileMinzoom) return undefined;
     return map.queryRenderedFeatures(e.point, { layers: [layer] })[0];
   }
 

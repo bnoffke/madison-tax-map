@@ -34,7 +34,12 @@ export const OVERLAY_MODES: readonly OverlayMode[] = ['auto', 'area_plans', 'ald
 export const DEFAULT_MODE: OverlayMode = 'auto';
 export const DEFAULT_AREA: AreaOverlay = 'area_plans';
 
-/** Zoom where sites tiles begin (manifest minzoom) and the auto cross-fade window. */
+/**
+ * Zoom where sites start to draw unless parcels are pinned, and the auto cross-fade
+ * window. The sites tiles themselves start lower (manifest minzoom) so pinned
+ * parcels can show citywide; the layers' own minzoom keeps those tiles unfetched
+ * in the other modes.
+ */
 export const SITES_MINZOOM = 12;
 export const FADE_START = 12;
 export const FADE_END = 12.7;
