@@ -11,7 +11,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import basemap from './basemap.json';
 import { METRIC_BY_KEY, type MetricKey } from '../config/metrics';
 import {
-  FADE_END, FADE_START, MADISON_BOUNDS, MADISON_CENTER,
+  FADE_END, FADE_START, MADISON_BOUNDS, MADISON_CENTER, SITES_MINZOOM,
   type AreaOverlay, type OverlayMode,
 } from '../config/overlays';
 import {
@@ -71,6 +71,11 @@ export const classColorExpression: ExpressionSpecification = [
   ['case', ['in', 'AG', ['to-string', ['get', 'property_class']]], CLASS_COLOR_AG, CLASS_COLOR_OTHER],
 ] as unknown as ExpressionSpecification;
 
+/** Every layer on the sites source, with the minzoom it is created with. */
+const SITE_LAYER_MINZOOM = {
+  'sites-fill': 0, 'sites-line': 13.5, 'sites-group': 0, 'sites-hover': 0, 'sites-sel-casing': 0, 'sites-sel': 0,
+} as const;
+
 export function addSiteLayers(map: MlMap, sitesUrl: string, prefix = ''): void {
   const src = `${prefix}sites`;
   map.addSource(src, {
@@ -85,7 +90,7 @@ export function addSiteLayers(map: MlMap, sitesUrl: string, prefix = ''): void {
     paint: { 'fill-color': classColorExpression, 'fill-opacity': 0.92, 'fill-antialias': false },
   }, before);
   map.addLayer({
-    id: `${prefix}sites-line`, type: 'line', source: src, 'source-layer': 'sites', minzoom: 13.5,
+    id: `${prefix}sites-line`, type: 'line', source: src, 'source-layer': 'sites', minzoom: SITE_LAYER_MINZOOM['sites-line'],
     paint: {
       'line-color': '#ffffff',
       'line-opacity': ['interpolate', ['linear'], ['zoom'], 13.5, 0, 15, 0.55],
@@ -244,6 +249,9 @@ const ramp = (a: number, b: number): ExpressionSpecification =>
  * - pinned area: area fill at every zoom, sites as faint outlines only.
  * - pinned parcels: sites only; areas as outlines.
  * Aggregate-only metrics keep the area fill at every zoom (sites can't show them).
+ * Sites layers only exist from SITES_MINZOOM unless parcels are pinned: a layer
+ * below its minzoom fetches no tiles, so the low-zoom sites tiles (pinned-parcels
+ * only) aren't downloaded just to be drawn at opacity 0.
  */
 export function applyMode(map: MlMap, mode: OverlayMode, metric: MetricKey): void {
   const aggOnly = METRIC_BY_KEY[metric].aggregateOnly;
@@ -256,6 +264,8 @@ export function applyMode(map: MlMap, mode: OverlayMode, metric: MetricKey): voi
   } else {
     areaFill = 0.8; siteFill = 0;
   }
+  const siteMin = mode === 'parcels' ? 0 : SITES_MINZOOM;
+  for (const [id, own] of Object.entries(SITE_LAYER_MINZOOM)) map.setLayerZoomRange(id, Math.max(siteMin, own), 24);
   map.setPaintProperty('areas-fill', 'fill-opacity', areaFill);
   map.setPaintProperty('sites-fill', 'fill-opacity', siteFill);
   // With sites hidden, keep their outlines visible when zoomed in so lots read.

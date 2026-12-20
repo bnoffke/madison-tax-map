@@ -13,7 +13,7 @@ of our own.
 
 - **Zoom-driven overlays.** Zoomed out, the map shows area plans (or alder
   districts). Zoom in and it cross-fades to individual parcels. You can also pin
-  any overlay.
+  any overlay; pinned Parcels shows every parcel citywide, even zoomed out.
 - **Metrics.** Net taxes per sq ft, land value per sq ft, the land value
   alignment index, plus three street and pavement measures for districts and
   area plans. Colors use the reversed magma ramp clipped at p2–p98, with a

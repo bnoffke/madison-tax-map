@@ -104,7 +104,7 @@ async function loadData() {
   addAreaLayers(map);
   addSiteLayers(map, manifest.layers.sites.url);
   addSiteHighlightLayers(map);
-  controller = createMapController(map, store, areas, events);
+  controller = createMapController(map, store, areas, events, manifest.layers.sites.minzoom);
   performance.mark('map:layers');
 
   status.show('Loading city data…', 'Values and taxes for every parcel in Madison');
